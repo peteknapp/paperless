@@ -75,9 +75,11 @@ First test: a 2-sided document through the feeder. That shows whether the
 the documents plus all tags, correspondents and notes, ready for
 `document_importer`. The originals in `media/` alone would lose the metadata.
 
+It runs daily at 08:30 UTC (02:30 Central; bps27's clock is UTC) from pete's
+crontab on bps27, which is kept in the homeserver repo as `bps27/crontab.txt`:
+
 ```
-crontab -e
-30 2 * * * ~/paperless/backup.sh >> ~/paperless/backup.log 2>&1
+30 8 * * * ~/paperless/backup.sh >> ~/logs/paperless-backup.log 2>&1
 ```
 
 ## Getting started in Paperless
