@@ -94,6 +94,9 @@ crontab on bps27, which is kept in the homeserver repo as `bps27/crontab.txt`:
 
 ## Updating
 
-`docker compose pull && docker compose up -d`. Diun already reports new
-images. Postgres major versions need a dump and restore, so keep `postgres:18`
-pinned until deliberately upgrading.
+Paperless is pinned (currently `3.5.1`); Diun reports new tags. To upgrade,
+change the tag in `compose.yaml`, then
+`docker compose pull && docker compose up -d` and watch
+`docker compose logs -f webserver` while migrations run. Running `./backup.sh`
+first gives a fresh export to fall back on. Postgres major versions need a dump
+and restore, so keep `postgres:18` pinned until deliberately upgrading.
